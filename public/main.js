@@ -435,4 +435,5 @@ if (contactForm) {
   button.disabled = false;
 }
 
-initialiseChristmas();
+// Keep the homepage on its standard design; existing offer enquiries remain supported.
+if (document.body.dataset.page !== 'home') initialiseChristmas();
