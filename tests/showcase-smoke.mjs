@@ -59,6 +59,8 @@ try {
   for (const [name, engine] of Object.entries({ chromium, webkit })) {
     const browser = await engine.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+    // The seasonal dialog has its own browser coverage; keep unrelated journeys uninterrupted.
+    await context.addInitScript(() => sessionStorage.setItem('dayridge_christmas_offer_2026_dismissed', '1'));
     const page = await context.newPage();
     const errors = [];
     const contactSubmissions = [];

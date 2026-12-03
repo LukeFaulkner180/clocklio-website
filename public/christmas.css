@@ -1,0 +1,71 @@
+.christmas-season .brand { position: relative; }
+.christmas-season .brand img.dr-santa-hat { position: absolute; width: 48px; height: 40px; max-width: none; left: -7px; top: -20px; transform: rotate(-8deg); pointer-events: none; }
+.christmas-season[data-page="home"] .home-hero { position: relative; }
+.christmas-season[data-page="home"] .hero-atmosphere { background: radial-gradient(ellipse at 15% 35%, #a996ed1a, transparent 45%), radial-gradient(ellipse at 88% 25%, #83d8b526, transparent 35%); }
+.dr-christmas-chip { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin: 0 auto 20px; padding: 9px 16px; border: 1px solid #d8cafa; border-radius: 30px; background: #f3efff; color: #563ea2; font: inherit; font-size: .875rem; font-weight: 650; line-height: 1.5; cursor: pointer; }
+.dr-christmas-chip span { color: #96702b; }
+.dr-christmas-chip:hover { background: #eae2ff; }
+.dr-christmas-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.dr-bauble { position: absolute; top: 114px; width: 46px; height: 54px; border-radius: 50%; box-shadow: inset -8px -6px 12px #22243b20; }
+.dr-bauble::before { content: ''; position: absolute; left: calc(50% - 1px); bottom: 100%; height: 110px; width: 1px; background: #b6a4d6; }
+.dr-bauble::after { content: ''; position: absolute; top: -5px; left: calc(50% - 6px); width: 12px; height: 8px; background: #cfad6e; border-radius: 2px; }
+.dr-bauble-purple { left: 4%; background: linear-gradient(120deg, #bfa5f4, #6e4bc2); transform: rotate(9deg); }
+.dr-bauble-mint { right: 5%; top: 137px; width: 34px; height: 40px; background: linear-gradient(120deg, #b7f0d3, #55ae8d); transform: rotate(-8deg); }
+.dr-christmas-star { position: absolute; top: 230px; right: 10%; color: #c5a36a; font-size: 2rem; }
+.dr-christmas-banner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px; margin-top: 0; margin-bottom: 55px; padding: 30px 34px; border: 1px solid #d8cdeb; border-radius: 24px; background: linear-gradient(110deg, #f1ebfc, #f4fbf7); color: #25213e; }
+.dr-christmas-gift { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 19px; background: #e4d9f7; color: #6242a7; }
+.dr-christmas-gift svg { width: 42px; height: 42px; }
+.dr-christmas-eyebrow { margin: 0 0 10px; font-size: .8125rem; font-weight: 750; line-height: 1.5; letter-spacing: .12em; color: #6c5093; }
+.dr-christmas-banner h2 { margin: 0 0 8px; font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.3; letter-spacing: -.025em; }
+.dr-christmas-banner p:last-child { margin: 0; font-size: 1rem; line-height: 1.65; color: #625a73; }
+.dr-christmas-banner .button { white-space: nowrap; }
+.dr-christmas-modal-open { overflow: hidden; }
+.dr-christmas-dialog { position: fixed; inset: 0; box-sizing: border-box; width: min(560px, calc(100% - 32px)); max-width: 560px; max-height: calc(100dvh - 32px); margin: auto; padding: 35px 34px 24px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e2d8f1; border-radius: 28px; background: #fff; color: #26213e; box-shadow: 0 28px 90px #16112c40; text-align: center; font-family: inherit; }
+.dr-christmas-dialog::backdrop { background: #171127b3; backdrop-filter: blur(5px); }
+.dr-christmas-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 42px; height: 42px; padding: 10px; border: 0; border-radius: 50%; background: #f1edf7; color: #62516f; cursor: pointer; }
+.dr-christmas-close svg { width: 22px; height: 22px; }
+.dr-christmas-dialog-art { display: flex; align-items: center; justify-content: center; gap: 24px; width: fit-content; margin: 0 auto 18px; color: #7553ba; }
+.dr-christmas-dialog-art svg { width: 62px; height: 62px; padding: 12px; box-sizing: content-box; border-radius: 26px; background: #f1eafa; }
+.dr-christmas-dialog-art span { font-size: 1.6rem; color: #b99143; }
+.dr-christmas-dialog h2 { margin: 0 0 15px; font-size: clamp(2rem, 7vw, 2.8rem); font-weight: 650; line-height: 1.13; letter-spacing: -.045em; }
+.dr-christmas-dialog h2 span { color: #6942b4; }
+.dr-christmas-dialog #dr-christmas-description { max-width: 400px; margin: 0 auto 22px; color: #6c617b; font-size: 1rem; line-height: 1.65; }
+.dr-christmas-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 0 0 20px; }
+.dr-christmas-prices > div { padding: 14px 7px; border: 1px solid #e6deef; border-radius: 15px; background: #faf8fd; }
+.dr-christmas-prices dt { min-height: 42px; color: #61536f; font-size: .875rem; font-weight: 600; line-height: 1.45; }
+.dr-christmas-prices dd { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.dr-christmas-prices s { color: #81748e; font-size: .875rem; }
+.dr-christmas-prices strong { color: #302244; font-size: 1.5rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.35; }
+.dr-christmas-prices dd span { color: #786b84; font-size: .8125rem; line-height: 1.4; }
+.dr-christmas-code { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; font-size: .875rem; color: #786a85; }
+.dr-christmas-code strong { padding: 7px 12px; border: 1px dashed #b8a0d8; border-radius: 8px; color: #6339a5; font-size: 1rem; letter-spacing: .08em; }
+.dr-christmas-dialog a.dr-christmas-claim { display: flex; justify-content: center; width: 100%; min-height: 50px; font-size: 1rem; }
+.dr-christmas-how { margin: 12px 0 18px; color: #786a85; font-size: .875rem; line-height: 1.55; }
+.dr-christmas-terms { margin: 0; padding-top: 18px; border-top: 1px solid #eee8f4; color: #766b81; font-size: .8125rem; line-height: 1.65; }
+.dr-christmas-later { min-height: 44px; margin: 9px 0 0; padding: 8px 14px; border: 0; border-radius: 10px; background: transparent; color: #695775; font: inherit; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.dr-christmas-enquiry { margin: 0 0 22px; padding: 18px 20px; border: 1px solid #daccec; border-radius: 15px; background: #f5effc; color: #5c4083; font-size: 1rem; line-height: 1.65; }
+.dr-christmas-chip:focus-visible, .dr-christmas-dialog button:focus-visible, .dr-christmas-dialog a:focus-visible { outline: 3px solid #8962c9; outline-offset: 3px; }
+@media (max-width: 850px) {
+  .dr-christmas-banner { grid-template-columns: auto minmax(0, 1fr); gap: 18px; padding: 24px; }
+  .dr-christmas-banner .button { grid-column: 1 / -1; justify-self: start; }
+  .dr-bauble-purple { left: 0; width: 28px; height: 34px; }
+  .dr-bauble-mint { right: 0; width: 24px; height: 29px; }
+  .dr-christmas-star { display: none; }
+}
+@media (max-width: 480px) {
+  .christmas-season .brand img.dr-santa-hat { width: 41px; height: 35px; top: -17px; left: -5px; }
+  .dr-christmas-decor { display: none; }
+  .dr-christmas-chip { margin-bottom: 18px; padding: 8px 12px; font-size: .875rem; }
+  .dr-christmas-banner { grid-template-columns: minmax(0, 1fr); gap: 15px; margin-bottom: 36px; padding: 24px; }
+  .dr-christmas-gift { width: 50px; height: 50px; border-radius: 15px; }
+  .dr-christmas-gift svg { width: 32px; height: 32px; }
+  .dr-christmas-banner .button { width: 100%; justify-content: center; }
+  .dr-christmas-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 30px 19px 18px; border-radius: 22px; }
+  .dr-christmas-dialog-art { margin-bottom: 12px; }
+  .dr-christmas-dialog-art svg { width: 46px; height: 46px; padding: 9px; border-radius: 20px; }
+  .dr-christmas-prices { gap: 6px; }
+  .dr-christmas-prices > div { padding: 12px 5px; }
+  .dr-christmas-prices strong { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dr-christmas-dialog::backdrop { backdrop-filter: none; } }
+@media print { .dr-santa-hat, .dr-christmas-decor, .dr-christmas-chip, .dr-christmas-banner, .dr-christmas-dialog { display: none !important; } }

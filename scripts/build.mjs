@@ -27,11 +27,12 @@ async function prepare(directory) {
     let content = await readFile(file, 'utf8');
     if (siteURL) content = content.replaceAll(sourceSiteURL, siteURL.href);
     content = content.replaceAll(sourceAppURL, siteConfig.appURL);
-    // Use the approved remembrance logo in the main navigation only.
+    // Keep the regular logo as the default. The seasonal module adds December's
+    // hat at runtime and removes it automatically when the offer finishes.
     if (entry.name.endsWith('.html')) {
       content = content.replace(/<header\b[^>]*\bdata-header\b[^>]*>[\s\S]*?<\/header>/gi, header =>
-        header.replace(/(\bsrc=["'][^"']*\/)dayridge-logo-horizontal\.svg(?:\?[^"']*)?(["'])/gi,
-          '$1dayridge-logo-horizontal-remembrance.svg?v=1$2'));
+        header.replace(/(\bsrc=["'][^"']*\/)dayridge-logo-horizontal-remembrance\.svg(?:\?[^"']*)?(["'])/gi,
+          '$1dayridge-logo-horizontal.svg?v=5$2'));
     }
     if (entry.name.endsWith('.html')) {
       // Google Search supports PNG/ICO favicons. Use stable root URLs on

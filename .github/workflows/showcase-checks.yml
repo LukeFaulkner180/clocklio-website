@@ -26,6 +26,8 @@ jobs:
         run: node tests/responsive-layout-audit.mjs
       - name: Exercise website and capture previews
         run: node tests/showcase-smoke.mjs
+      - name: Check Christmas offer, dismissal and expiry
+        run: node tests/christmas-browser.mjs
       - name: Build and check GitHub Pages project paths
         run: npm run build && node scripts/check.mjs
         env:

@@ -1,4 +1,5 @@
 import { fullWorkspacePlan } from './pricing.js?v=3';
+import { initialiseChristmas } from './christmas.js?v=1';
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const money = pence => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(pence / 100);
@@ -433,3 +434,5 @@ if (contactForm) {
   });
   button.disabled = false;
 }
+
+initialiseChristmas();
