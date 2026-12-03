@@ -2,13 +2,13 @@
 
 ## Christmas 2026 offer
 
-The shared `public/christmas.js` module adds a Santa hat to the navigation logo and festive homepage details from 1–31 December 2026. It removes the decorations and offer after midnight on 1 January 2027, including on an already-open page. The build no longer substitutes the November remembrance logo.
+The homepage uses its standard branding and content. The Christmas popup, offer banner, festive hero copy and decorations were removed from the homepage on 3 December 2026. The shared `public/christmas.js` module still supports existing offer enquiries and seasonal headers on other pages until 1 January 2027. The build no longer substitutes the November remembrance logo.
 
 `CHRISTMAS10` gives 10% off the first year of a new annual Clockx subscription: £134.99 / £197.99 / £332.99 for the 5 / 10 / 20 employee tiers. Monthly plans, add-ons and Full Workspace are excluded; renewal uses standard pricing. The matching existing discount-code record is configured with annual-only eligibility, all three Clockx plan keys and an exclusive expiry of `2027-01-01T00:00:00Z`.
 
 Existing offer links lead to the contact form with the Clockx package and offer message selected. DayRidge confirms and arranges the discounted subscription before payment. Public self-service checkout remains unreleased; the app provides an enquiry route while checkout is closed. Verify the payment, discount and account-activation gates before offering automatic purchase.
 
-Run `node --test tests/christmas.test.mjs` for date, eligibility and pence-rounding checks. `tests/christmas-browser.mjs` covers Chromium/WebKit at 320px, 390px and desktop, checking the standard homepage without festive content, existing enquiry links and offer expiry. The existing general smoke test dismisses this separately tested seasonal dialog.
+Run `node --test tests/christmas.test.mjs` for date, eligibility and pence-rounding checks. `tests/christmas-browser.mjs` covers Chromium/WebKit at 320px, 390px and desktop, checking the standard homepage without festive content, existing enquiry links and offer expiry. The general smoke test also exercises the standard homepage.
 
 A responsive marketing website built with plain HTML, CSS and JavaScript. No framework, runtime dependencies, database or bundler is needed.
 
