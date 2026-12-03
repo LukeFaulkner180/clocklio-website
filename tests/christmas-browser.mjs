@@ -45,21 +45,15 @@ try {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         await page.goto(origin + '/');
-        await page.getByRole('dialog', { name: /10% off Clockx/ }).waitFor({ state: 'visible' });
-        assert.equal(await page.locator('[data-header] .dr-santa-hat').count(), 1);
-        assert.doesNotMatch(await page.locator('[data-header] .brand > img').first().getAttribute('src'), /remembrance/);
-        for (const price of ['£134.99', '£197.99', '£332.99']) assert.ok((await page.locator('.dr-christmas-dialog').textContent()).includes(price));
-        const dimensions = await page.locator('.dr-christmas-dialog').evaluate(element => ({ width: element.clientWidth, content: element.scrollWidth }));
-        assert.ok(dimensions.content <= dimensions.width + 1, 'Offer must not overflow at ' + width + 'px');
-        await page.screenshot({ path: path.join(artifacts, 'christmas-offer-' + engineName + '-' + width + '.png') });
-        await page.keyboard.press('Escape');
-        assert.equal(await page.locator('.dr-christmas-dialog').isVisible(), false);
-        assert.equal(await page.evaluate(() => sessionStorage.getItem('dayridge_christmas_offer_2026_dismissed')), '1');
-        await page.reload();
         await page.waitForTimeout(3700);
-        assert.equal(await page.locator('.dr-christmas-dialog').isVisible(), false, 'Dismissal must survive a reload in the same session');
-        await page.getByRole('button', { name: 'View Christmas offer' }).click();
-        await page.getByRole('link', { name: 'Get the Christmas offer' }).click();
+        assert.equal(await page.locator('.dr-santa-hat, .dr-christmas-banner, .dr-christmas-dialog, .dr-christmas-decor, .dr-christmas-chip').count(), 0, 'Homepage must keep its standard design');
+        assert.equal(await page.locator('body.christmas-season').count(), 0);
+        assert.doesNotMatch(await page.locator('[data-header] .brand > img').first().getAttribute('src'), /remembrance/);
+        assert.doesNotMatch(await page.locator('.hero-copy').textContent(), /Christmas|CHRISTMAS10/);
+        const dimensions = await page.evaluate(() => ({ width: innerWidth, content: document.documentElement.scrollWidth }));
+        assert.ok(dimensions.content <= dimensions.width + 1, 'Homepage must not overflow at ' + width + 'px');
+        await page.screenshot({ path: path.join(artifacts, 'standard-home-' + engineName + '-' + width + '.png') });
+        await page.goto(origin + '/contact/?topic=plan&package=clocking&offer=CHRISTMAS10');
         await page.locator('.dr-christmas-enquiry').waitFor();
         assert.equal(await page.locator('#contact-form [name="package"]').inputValue(), 'clocking');
         assert.match(await page.locator('#contact-form [name="message"]').inputValue(), /CHRISTMAS10/);
@@ -84,5 +78,5 @@ try {
       }
     } finally { await browser.close(); }
   }
-  console.log('Christmas offer passed Chromium and WebKit checks: mobile/desktop, prices, dismissal, enquiry handoff and expiry.');
+  console.log('Standard homepage and existing offer enquiries passed Chromium and WebKit checks: mobile/desktop, no festive popup or decorations, and offer expiry.');
 } finally { server.close(); }

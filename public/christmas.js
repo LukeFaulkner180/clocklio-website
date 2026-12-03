@@ -75,7 +75,7 @@ export function initialiseChristmas() {
   }
 
   const isHome = document.body.dataset.page === 'home';
-  const hero = isHome && document.querySelector('.home-hero');
+  const hero = isHome ? document.querySelector('.home-hero') : null;
   let banner, dialog, decoration, chip, openTimer, previousFocus;
   const originalHeadline = hero?.querySelector('h1')?.cloneNode(true);
   const originalIntro = hero?.querySelector('.hero-copy > p')?.textContent;
