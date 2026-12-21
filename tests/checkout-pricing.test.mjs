@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkoutQuote, monthlyPricePence } from '../public/pricing.js';
+import { checkoutQuote, monthlyPricePence, signupSelectionUrl } from '../public/pricing.js';
 
 test('Clockx monthly and yearly options use server-compatible tier prices', () => {
   for (const [employees, yearly, monthly, seats] of [
@@ -51,7 +51,9 @@ test('pricing can navigate to checkout without sending a payment request', async
   assert.match(html,/name="billing" value="year" checked/)
   assert.match(html,/name="billing" value="month"/)
   assert.match(html,/Continue to business signup/)
-  assert.match(script,/window.location.assign\('https:\/\/app\.dayridge\.co\.uk\/start\?plan='/)
+  assert.match(script,/window\.location\.assign\(signupUrl\)/)
+  assert.match(script,/signupSelectionUrl\(packageField\.value, employees, interval\)/)
+  assert.doesNotMatch(script,/interval !== 'year'/)
   assert.doesNotMatch(script,/fetch\(|stripe\.checkout|STRIPE_SECRET_KEY/i)
   assert.doesNotMatch(html,/name="ownerEmail"|name="businessName"|name="cardNumber"/)
 })
@@ -78,3 +80,31 @@ test('checkout page shows a clear coming-soon message and cannot process payment
   assert.match(script,/response\.ok/)
   assert.doesNotMatch(script,/stripe\.checkout|stripe\.com|create-business|createUser|paymentIntent/i)
 })
+
+test('every standard monthly and annual employee count hands off the exact selection', () => {
+  for (const [packageCode, limit] of [['clocking',20],['full',50]]) {
+    for (const billing of ['month','year']) {
+      for (let employees=1; employees<=limit; employees++) {
+        const url = new URL(signupSelectionUrl(packageCode, employees, billing));
+        assert.equal(url.origin, 'https://app.dayridge.co.uk');
+        assert.equal(url.pathname, '/start');
+        assert.deepEqual(Object.fromEntries(url.searchParams), {
+          package:packageCode, employees:String(employees), billing,
+        });
+      }
+    }
+  }
+});
+test('custom or malformed choices cannot redirect to a standard checkout', () => {
+  for (const args of [['clocking',21,'month'],['full',51,'year'],['full',0,'month'],
+    ['full',1.5,'year'],['full','5','year'],['unknown',5,'year'],['clocking',5,'week']]) {
+    assert.equal(signupSelectionUrl(...args), null);
+  }
+});
+test('all standard Full Workspace tier cards hand off the advertised capacity', async () => {
+  const html=await readFile(new URL('../public/pricing/index.html',import.meta.url),'utf8');
+  for (const employees of [5,15,30,50]) {
+    assert.ok(html.includes('https://app.dayridge.co.uk/start?package=full&amp;employees='+employees+'&amp;billing=year'));
+  }
+  assert.match(html,/href="\/contact\/\?topic=custom"/);
+});
