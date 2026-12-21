@@ -1,4 +1,4 @@
-import { checkoutQuote } from './pricing.js';
+import { checkoutQuote, signupSelectionUrl } from './pricing.js';
 
 const form = document.querySelector('#dayridge-checkout-form');
 if (form) {
@@ -19,20 +19,15 @@ if (form) {
     const chosen = frequencyFields.find(field => field.value === params.get('billing'));
     if (chosen) chosen.checked = true;
   }
-  function signupPlan(quote, interval) {
-    if (!quote || interval !== 'year') return null;
-    if (quote.packageCode === 'clocking') return 'clockx' + quote.employeeLimit;
-    return quote.employeeLimit === 5 ? 'full5' : null;
-  }
   function update() {
     const interval = frequencyFields.find(field => field.checked)?.value || 'year';
     const quote = checkoutQuote(packageField.value, Number(employeesField.value), interval);
     amount.textContent = quote ? money(quote.recurringPence) + (interval === 'month' ? ' / month' : ' / year') : 'Custom quote';
     band.textContent = quote ? 'Up to ' + quote.employeeLimit + ' employees · ' + (interval === 'month' ? 'Monthly' : 'Annual') + ' recurring plan price. Add-ons billed separately.' : 'For teams above the available allowance, please contact DayRidge.';
     saving.textContent = quote ? (interval === 'year' ? 'Save ' + money(quote.annualSavingPence) + ' compared with 12 monthly payments.' : '12-month estimate: ' + money(quote.twelveMonthCostPence) + ' if you remain subscribed.') : '';
-    const live = signupPlan(quote, interval);
-    button.textContent = live ? 'Continue to business signup' : 'Contact DayRidge about this plan';
-    message.textContent = live ? 'Review your annual plan and business details before payment.' : 'Contact DayRidge to arrange this selection.';
+    const signupUrl = signupSelectionUrl(packageField.value, Number(employeesField.value), interval);
+    button.textContent = signupUrl ? 'Continue to business signup' : 'Contact DayRidge about this plan';
+    message.textContent = signupUrl ? 'Review your selected plan and business details on DayRidge. Payment is only available when secure checkout is enabled.' : 'Contact DayRidge to arrange this selection.';
 
   }
   packageField.addEventListener('change', update);
@@ -45,9 +40,9 @@ if (form) {
     const interval = frequencyFields.find(field => field.checked)?.value || 'year';
     const employees = Number(employeesField.value);
     if (!form.reportValidity()) return;
-    const plan = signupPlan(checkoutQuote(packageField.value, employees, interval), interval);
-    if (plan) {
-      window.location.assign('https://app.dayridge.co.uk/start?plan=' + plan);
+    const signupUrl = signupSelectionUrl(packageField.value, employees, interval);
+    if (signupUrl) {
+      window.location.assign(signupUrl);
       return;
     }
     const query = new URLSearchParams({ package: packageField.value, employees: String(employees), billing: interval });

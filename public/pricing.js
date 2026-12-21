@@ -45,3 +45,15 @@ export function checkoutQuote(packageCode, employees, billingInterval = 'year') 
     annualSavingPence: monthlyPence * 12 - plan.price,
   };
 }
+
+/** Carry the selected standard plan to the application without accepting payment
+ * or trusting client prices. The app and Edge Function independently gate payment.
+ * A custom or invalid selection must never be silently changed to a cheaper plan.
+ */
+export function signupSelectionUrl(packageCode, employees, billingInterval) {
+  if (!checkoutQuote(packageCode, employees, billingInterval)) return null;
+  const selection = new URLSearchParams({
+    package: packageCode, employees: String(employees), billing: billingInterval,
+  });
+  return 'https://app.dayridge.co.uk/start?' + selection.toString();
+}
