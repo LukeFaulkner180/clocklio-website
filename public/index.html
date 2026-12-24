@@ -72,6 +72,12 @@ html.dr-prelaunch body[data-page="home"] #dr-countdown{display:flex!important}
 #dr-countdown .dr-top img{display:block;width:clamp(245px,48vw,340px);max-width:90%;height:auto;object-fit:contain}
 #dr-countdown .dr-content{padding-top:clamp(24px,5vw,55px)}
 @media(prefers-reduced-motion:reduce){#dr-countdown::before,#dr-countdown::after{animation:none;will-change:auto}}
+/* Blend the iOS browser chrome into the page and allow full glyph descenders. */
+html.dr-prelaunch,html.dr-prelaunch body[data-page="home"]{background:#faf9f6!important}
+#dr-countdown::before,#dr-countdown::after{mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 100%)}
+#dr-countdown::before{top:0;left:-25%}
+#dr-countdown .dr-title{line-height:1.2;overflow:visible;padding-bottom:.08em}
+#dr-countdown .dr-purple{line-height:1.25;padding-bottom:.15em;overflow:visible;background:none;color:#7449df;-webkit-text-fill-color:currentColor}
 </style>
 <script>if(Date.now()<Date.UTC(2027,0,1))document.documentElement.classList.add('dr-prelaunch');</script>
 </head><body data-page="home">
