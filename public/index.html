@@ -63,6 +63,15 @@ html.dr-prelaunch body[data-page="home"] #dr-countdown{display:flex!important}
 #dr-countdown small{display:block;color:#696470;font-size:12px;line-height:1.6;margin:12px auto}
 #dr-countdown .dr-brochure{display:flex;align-items:center;justify-content:center;gap:14px;width:min(100%,390px);margin:22px auto;padding:14px 18px;background:#eee9ff;border:1px solid #d8cdef;border-radius:16px;color:#5136b1;text-decoration:none;font-weight:650;text-align:left}#dr-countdown .dr-brochure:hover{background:#e5dcfc}#dr-countdown .dr-brochure:focus-visible{outline:2px solid #6748de;outline-offset:3px}#dr-countdown .dr-brochure small{margin:3px 0 0;font-weight:400}#dr-countdown .dr-brochure svg{flex:none}
 #dr-countdown .dr-foot{text-align:center;font-size:13px;color:#696470;padding:12px}
+#dr-countdown{position:relative;isolation:isolate;overflow:hidden;background:#faf9f6}
+#dr-countdown::before,#dr-countdown::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;width:clamp(320px,65vw,850px);height:clamp(320px,65vw,850px);filter:blur(45px);opacity:.65;will-change:transform;animation:dr-orbit 16s ease-in-out infinite alternate}
+#dr-countdown::before{top:-12%;left:-25%;background:radial-gradient(circle,#d9cafa 0%,#eee4fc 42%,transparent 70%)}
+#dr-countdown::after{bottom:-12%;right:-24%;background:radial-gradient(circle,#e6c9f4 0%,#d9d5ff 42%,transparent 70%);animation-delay:-8s;animation-direction:alternate-reverse}
+@keyframes dr-orbit{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(20%,12%,0) scale(1.18)}}
+#dr-countdown .dr-top{background:transparent;border-radius:0;padding:12px 0 0}
+#dr-countdown .dr-top img{display:block;width:clamp(245px,48vw,340px);max-width:90%;height:auto;object-fit:contain}
+#dr-countdown .dr-content{padding-top:clamp(24px,5vw,55px)}
+@media(prefers-reduced-motion:reduce){#dr-countdown::before,#dr-countdown::after{animation:none;will-change:auto}}
 </style>
 <script>if(Date.now()<Date.UTC(2027,0,1))document.documentElement.classList.add('dr-prelaunch');</script>
 </head><body data-page="home">
