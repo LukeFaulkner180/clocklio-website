@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - name: Check and build static files
-        run: npm run check && npm run test:signup && npm run build
+        run: npm run check && npm run test:signup && npm run build && node tests/security-csp.mjs
       - name: Install browser check tools
         run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.64.0
       - name: Install browsers
@@ -24,12 +24,16 @@ jobs:
         run: node tests/site-performance.mjs
       - name: Check every public page at desktop tablet and mobile widths
         run: node tests/responsive-layout-audit.mjs
+        env:
+          QA_SITE_DIRECTORY: dist
       - name: Exercise website and capture previews
         run: node tests/showcase-smoke.mjs
+        env:
+          QA_SITE_DIRECTORY: dist
       - name: Check Christmas offer, dismissal and expiry
         run: node tests/christmas-browser.mjs
       - name: Build and check GitHub Pages project paths
-        run: npm run build && node scripts/check.mjs
+        run: npm run build && node scripts/check.mjs && node tests/security-csp.mjs
         env:
           SITE_BASE_PATH: /clocklio-website
           SITE_URL: https://lukefaulkner180.github.io/clocklio-website/

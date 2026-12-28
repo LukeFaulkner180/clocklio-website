@@ -35,6 +35,20 @@ await mkdir(artifactDirectory, { recursive: true });
 const errors = [];
 const samples = [];
 try {
+  // Verify the countdown and normal homepage on both sides of launch.
+  for (const [date, countdown] of [['2026-12-31T23:59:59Z',true],['2027-01-01T00:00:00Z',false]]) {
+    await page.clock.setFixedTime(new Date(date));
+    for (const width of [320,390,768,1440]) {
+      await page.setViewportSize({width,height:width>=1024?960:844});
+      await page.goto(origin+'/',{waitUntil:'load'});
+      assert.equal(await page.locator('#dr-countdown').isVisible(),countdown,date+' countdown '+width);
+      assert.equal(await page.locator('.home-hero').isVisible(),!countdown,date+' normal site '+width);
+      const sizes=await page.evaluate(()=>({viewport:innerWidth,content:document.documentElement.scrollWidth}));
+      assert.ok(sizes.content<=sizes.viewport+2,date+' horizontal overflow '+width);
+    }
+  }
+  console.log('Countdown and launch boundary passed at all four viewports.');
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00Z'));
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: width >= 1024 ? 960 : 844 });
     for (const route of routes) {

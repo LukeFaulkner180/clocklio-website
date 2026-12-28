@@ -37,6 +37,8 @@ try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 },
       deviceScaleFactor: 3, isMobile: true, hasTouch: true });
     const page = await context.newPage();
+    // Measure the normal public site after launch regardless of CI date.
+    await page.clock.setFixedTime(new Date('2027-01-02T12:00:00Z'));
     await page.addInitScript(() => {
       window.__speedMetrics = { lcp: 0, cls: 0 };
       try {
