@@ -24,8 +24,12 @@ jobs:
         run: node tests/site-performance.mjs
       - name: Check every public page at desktop tablet and mobile widths
         run: node tests/responsive-layout-audit.mjs
+        env:
+          QA_SITE_DIRECTORY: dist
       - name: Exercise website and capture previews
         run: node tests/showcase-smoke.mjs
+        env:
+          QA_SITE_DIRECTORY: dist
       - name: Check Christmas offer, dismissal and expiry
         run: node tests/christmas-browser.mjs
       - name: Build and check GitHub Pages project paths

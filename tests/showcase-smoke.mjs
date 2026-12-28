@@ -269,13 +269,13 @@ try {
       assert.ok(brochureBytes.length>10000);
       await page.goto(origin+'/referrals/');
       const referralReference='Example & Co <script>alert(1)</script>';
-      await page.locator('[name="referrer"]').fill(referralReference);
+      await page.locator('input[name="referrer"]').fill(referralReference);
       await page.locator('[data-referral-form] button[type="submit"]').click();
       const referralLink=await page.locator('[data-referral-link]').inputValue();
       assert.equal(new URL(referralLink).pathname,basePath+'/contact/');
       assert.equal(new URL(referralLink).searchParams.get('ref'),referralReference);
       await page.goto(referralLink);
-      assert.equal(await page.locator('[name="referrer"]').inputValue(),referralReference);
+      assert.equal(await page.locator('input[name="referrer"]').inputValue(),referralReference);
       assert.equal(await page.locator('[name="topic"]').inputValue(),'referral');
       await page.locator('[name="name"]').fill('Test Referee');
       await page.locator('[name="email"]').fill('referee@example.invalid');
