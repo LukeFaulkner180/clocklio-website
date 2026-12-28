@@ -112,5 +112,41 @@ async function versionStyles(directory) {
 }
 await versionStyles(fileURLToPath(destination));
 if (coreBundlePages < 3) throw new Error('Expected core CSS bundle on the main marketing pages.');
+
+// GitHub Pages does not serve Cloudflare-style _headers. Harden each final
+// HTML document using a CSP meta element before subresources are discovered.
+// Inline scripts (including JSON-LD and countdown) are hashed after all build
+// transforms; avoid unsafe-inline for scripts. HTTP-only controls such as
+// frame-ancestors and HSTS still need hosting/CDN response headers.
+async function hardenHtml(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) { await hardenHtml(file); continue; }
+    if (!entry.name.endsWith('.html')) continue;
+    let html = await readFile(file, 'utf8');
+    if (/<meta\b[^>]*http-equiv=["']content-security-policy["']/i.test(html)) throw new Error('Duplicate CSP in ' + file);
+    if (!/<head\b[^>]*>/i.test(html)) throw new Error('Missing HTML head in ' + file);
+    const hashes = new Set();
+    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      if (/\bsrc\s*=/i.test(match[1])) continue;
+      hashes.add("'sha256-" + createHash('sha256').update(match[2].replace(/\r\n?/g, '\n')).digest('base64') + "'");
+    }
+    const policy = [
+      "default-src 'self'", "base-uri 'self'", "object-src 'none'",
+      "script-src 'self'" + (hashes.size ? ' ' + [...hashes].join(' ') : ''),
+      "script-src-attr 'none'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' data: https://fonts.gstatic.com", "img-src 'self' data: blob:",
+      "connect-src 'self' https://gfqewchszhnaupukjcyb.supabase.co",
+      "frame-src 'none'", "form-action 'self'"
+    ].join('; ');
+    const tags = '\n<meta http-equiv="Content-Security-Policy" content="' + policy + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n';
+    // Keep charset first when present, while still placing CSP before resources.
+    const charset = /<head\b[^>]*>\s*<meta\b[^>]*charset=["'][^"']+["'][^>]*>/i;
+    html = charset.test(html) ? html.replace(charset, match => match + tags) : html.replace(/<head\b[^>]*>/i, match => match + tags);
+    await writeFile(file, html);
+  }
+}
+await hardenHtml(fileURLToPath(destination));
+
 await writeFile(new URL('.nojekyll', destination), '');
 console.log('Built plain HTML, CSS and JavaScript into dist/ for ' + (siteURL?.href || basePath + '/') + '.');
