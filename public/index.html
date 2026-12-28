@@ -87,7 +87,10 @@ html.dr-prelaunch,html.dr-prelaunch body[data-page="home"]{background:#faf9f6!im
 <script>if(Date.now()<Date.UTC(2027,0,1))document.documentElement.classList.add('dr-prelaunch');</script>
 <style id="dr-january-promo-style">
 .dr-january-promo[hidden]{display:none!important}
-.dr-january-promo{padding-top:22px}
+/* The site header is fixed, so the first visible homepage section must reserve its space. */
+.dr-january-promo{padding-top:112px}
+.dr-january-promo:not([hidden])~.home-hero{padding-top:64px}
+@media(max-width:680px){.dr-january-promo{padding-top:98px}.dr-january-promo:not([hidden])~.home-hero{padding-top:44px}}
 .dr-january-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(20px,3vw,34px);border-radius:22px;color:#fff;background:linear-gradient(112deg,#162750 0%,#412e91 65%,#6047d7 100%);box-shadow:0 12px 28px rgba(38,29,88,.12)}
 .dr-january-inner h2{color:#fff;font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;line-height:1.14;margin:5px 0 9px}
 .dr-january-inner p{color:#f3efff;margin:0 0 9px;line-height:1.6}
