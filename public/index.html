@@ -85,6 +85,22 @@ html.dr-prelaunch,html.dr-prelaunch body[data-page="home"]{background:#faf9f6!im
 #dr-countdown .dr-brand{display:block;width:clamp(245px,48vw,340px);max-width:90%;height:auto;margin-inline:auto;flex:none;overflow:visible}
 </style>
 <script>if(Date.now()<Date.UTC(2027,0,1))document.documentElement.classList.add('dr-prelaunch');</script>
+<style id="dr-january-promo-style">
+.dr-january-promo[hidden]{display:none!important}
+/* The site header is fixed, so the first visible homepage section must reserve its space. */
+.dr-january-promo{padding-top:112px}
+.dr-january-promo:not([hidden])~.home-hero{padding-top:64px}
+@media(max-width:680px){.dr-january-promo{padding-top:98px}.dr-january-promo:not([hidden])~.home-hero{padding-top:44px}}
+.dr-january-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(20px,3vw,34px);border-radius:22px;color:#fff;background:linear-gradient(112deg,#162750 0%,#412e91 65%,#6047d7 100%);box-shadow:0 12px 28px rgba(38,29,88,.12)}
+.dr-january-inner h2{color:#fff;font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;line-height:1.14;margin:5px 0 9px}
+.dr-january-inner p{color:#f3efff;margin:0 0 9px;line-height:1.6}
+.dr-january-inner .dr-january-kicker{font-weight:700;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:#a6f0d5}
+.dr-january-code{display:inline-block;border:1px dashed #a6f0d5;border-radius:8px;padding:2px 9px;font-size:.95em;letter-spacing:.04em;color:#a6f0d5}
+.dr-january-inner small{display:block;color:#eee9ff;line-height:1.5;font-size:.8rem;max-width:70ch}
+.dr-january-cta{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:12px;background:#a6f0d5;color:#14264a;padding:13px 18px;border-radius:12px;text-decoration:none;font-weight:700;min-height:44px}
+.dr-january-cta:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:680px){.dr-january-inner{align-items:flex-start;flex-direction:column;gap:16px}.dr-january-cta{width:100%;box-sizing:border-box}}
+</style>
 </head><body data-page="home">
 <section id="dr-countdown" aria-label="DayRidge official launch countdown">
 <div class="dr-top"><svg xmlns="http://www.w3.org/2000/svg" width="1050" height="285" viewBox="150 38 1050 285" role="img" aria-label="DayRidge" class="dr-brand"><script>/* Center the visible icon and wordmark, excluding unused SVG canvas space. */(function(){const s=document.currentScript.parentNode;function fit(){try{const b=s.getBBox();if(b.width>0)s.setAttribute("viewBox",[b.x-8,b.y-8,b.width+16,b.height+16].join(" "));}catch(e){}}requestAnimationFrame(fit);if(document.fonts)document.fonts.ready.then(fit);})();</script>
@@ -113,7 +129,7 @@ html.dr-prelaunch,html.dr-prelaunch body[data-page="home"]{background:#faf9f6!im
 <p><strong>The official launch countdown</strong></p>
 <div class="dr-clock" role="timer" aria-label="Time until launch"><div><b data-dr-time>00</b><span>Days</span></div><div><b data-dr-time>00</b><span>Hours</span></div><div><b data-dr-time>00</b><span>Mins</span></div><div><b data-dr-time>00</b><span>Secs</span></div></div>
 <small>1 January 2027 · Midnight GMT</small>
-<div class="dr-offer"><span>EXCLUSIVE JANUARY LAUNCH OFFER</span><strong>35% off.</strong><p><b>35 businesses. One exclusive offer.</b><br>Save 35% on your first year of our full workspace software.</p><span class="dr-code">LAUNCH2027</span><small>Available from 1 January. Limited to the first 35 eligible businesses to successfully redeem the code. Ends 31 January or when all 35 discounts are redeemed, whichever comes first. T&amp;Cs apply.</small></div>
+<div class="dr-offer"><span>EXCLUSIVE JANUARY LAUNCH OFFER</span><strong>35% off.</strong><p><b>35 businesses. One exclusive offer.</b><br>Save 35% on your first year of an annual Full Workspace plan. Add-ons excluded.</p><span class="dr-code">LAUNCH2027</span><small>Available from 1 January. Limited to the first 35 eligible businesses to successfully redeem the code. Ends 31 January or when all 35 discounts are redeemed, whichever comes first. T&amp;Cs apply.</small></div>
 <a class="dr-brochure" href="/downloads/dayridge-product-brochure.pdf" download aria-label="Download the DayRidge product brochure as a PDF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg><span>Download product brochure<small>PDF guide · Plans and features</small></span><span aria-hidden="true">→</span></a>
 <p>Built for cafés, shops &amp; growing teams.</p></div>
 <div class="dr-foot">Merry Christmas &amp; Happy New Year!<br>© 2026 DayRidge</div></section>
@@ -143,6 +159,13 @@ html.dr-prelaunch,html.dr-prelaunch body[data-page="home"]{background:#faf9f6!im
    </div>
  </header>
 <main id="main" tabindex="-1">
+<section class="wrap dr-january-promo" id="dr-january-promo" aria-labelledby="dr-january-title" hidden>
+ <div class="dr-january-inner">
+  <div><p class="dr-january-kicker">January launch offer</p><h2 id="dr-january-title">35% off your first year.</h2><p>Annual Full Workspace plans only. Use <strong class="dr-january-code">LAUNCH2027</strong> at checkout.</p><small>First 35 eligible businesses. Excludes add-ons. Ends 31 January 2027 or when all 35 discounts are redeemed, whichever comes first. Standard renewal price applies. T&amp;Cs apply.</small></div>
+  <a class="dr-january-cta" href="/pricing/">View plans <span aria-hidden="true">→</span></a>
+ </div>
+</section>
+<script id="dr-january-promo-script">(function(){const banner=document.getElementById('dr-january-promo');if(!banner)return;const start=Date.UTC(2027,0,1),end=Date.UTC(2027,1,1);let timer;function update(){const now=Date.now();banner.hidden=now<start||now>=end;clearTimeout(timer);if(now<end){const next=now<start?start:end;timer=setTimeout(update,Math.min(60000,Math.max(1,next-now)));}}update();window.addEventListener('pageshow',update);document.addEventListener('visibilitychange',function(){if(!document.hidden)update();});})();</script>
  <section class="home-hero wrap">
  <div class="hero-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="hero-copy" data-reveal><a class="announcement" href="/add-ons/#geo-clockin"><span>NEW</span> Meet Geo Clock-in <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>

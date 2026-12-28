@@ -35,6 +35,40 @@ await mkdir(artifactDirectory, { recursive: true });
 const errors = [];
 const samples = [];
 try {
+  // Exercise the real countdown and January campaign at both date boundaries.
+  // Then run the full normal-site audit on a fixed date during the campaign.
+  for (const [date,countdown,promo] of [
+    ['2026-12-31T23:59:59Z',true,false],
+    ['2027-01-01T00:00:00Z',false,true],
+    ['2027-01-31T23:59:59Z',false,true],
+    ['2027-02-01T00:00:00Z',false,false],
+  ]) {
+    await page.clock.setFixedTime(new Date(date));
+    for (const width of [320,390,768,1440]) {
+      await page.setViewportSize({width,height:width>=1024?960:844});
+      await page.goto(origin+'/',{waitUntil:'load'});
+      assert.equal(await page.locator('#dr-countdown').isVisible(),countdown,date+' countdown '+width);
+      const offer=page.locator('#dr-january-promo');
+      assert.equal(await offer.isVisible(),promo,date+' January offer '+width);
+      assert.equal(await page.locator('.home-hero').isVisible(),!countdown,date+' main site '+width);
+      const sizes=await page.evaluate(()=>({viewport:innerWidth,content:document.documentElement.scrollWidth}));
+      assert.ok(sizes.content<=sizes.viewport+2,date+' horizontal overflow '+width);
+      if(promo){
+        assert.equal(await offer.getByRole('link',{name:'View plans'}).isVisible(),true);
+        const layout=await page.evaluate(()=>{
+          const header=document.querySelector('.site-header').getBoundingClientRect();
+          const banner=document.querySelector('.dr-january-inner').getBoundingClientRect();
+          const link=document.querySelector('.dr-january-cta').getBoundingClientRect();
+          return {headerBottom:header.bottom,bannerTop:banner.top,linkTop:link.top};
+        });
+        assert.ok(layout.bannerTop>=layout.headerBottom+8,date+' offer card overlaps the fixed navigation at '+width+'px');
+        assert.ok(layout.linkTop>=layout.headerBottom+8,date+' offer CTA overlaps the navigation at '+width+'px');
+        if(date.startsWith('2027-01-01')) await offer.screenshot({path:path.join(artifactDirectory,'january-offer-'+width+'.png')});
+      }
+    }
+  }
+  console.log('Countdown, January offer and main-site date boundaries passed at 320, 390, 768 and 1440px.');
+  await page.clock.setFixedTime(new Date('2027-01-15T12:00:00Z'));
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: width >= 1024 ? 960 : 844 });
     for (const route of routes) {

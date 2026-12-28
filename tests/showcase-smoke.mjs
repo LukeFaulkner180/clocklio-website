@@ -62,6 +62,8 @@ try {
     // The seasonal dialog has its own browser coverage; keep unrelated journeys uninterrupted.
     await context.addInitScript(() => sessionStorage.setItem('dayridge_christmas_offer_2026_dismissed', '1'));
     const page = await context.newPage();
+    // All normal site journeys assume public launch, not a pre-launch clock.
+    await page.clock.setFixedTime(new Date('2027-01-15T12:00:00Z'));
     const errors = [];
     const contactSubmissions = [];
     const contactConfigPaths = [];
